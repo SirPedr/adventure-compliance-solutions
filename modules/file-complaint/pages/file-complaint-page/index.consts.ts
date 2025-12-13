@@ -1,0 +1,17 @@
+export const SEVERITY_LEVELS = [
+  "Perceived Inconvenience (Unverified)",
+  "Mild Expectation Misalignment",
+  "Unexpected Behavior Within Acceptable Chaos Bands",
+  "Procedural Confusion With No Assigned Owner",
+  "Localized Reality Inconsistency",
+  "Reversible Catastrophe (Pending Approval)",
+  "Temporary Loss of Body, Mind, or Position",
+  "Non-Fatal Fatality",
+  "Recurrent Non-Fatal Fatality",
+  "Planar Boundary Performance Issue",
+  "Unscheduled Existential Review",
+  "Multi-Departmental Disintegration Event",
+  "Strategic Timeline Deviation",
+  "Reality Alignment Failure (Soft)",
+  "Reality Alignment Failure (Hard)",
+];

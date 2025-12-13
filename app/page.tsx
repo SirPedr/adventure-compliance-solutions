@@ -1,5 +1,5 @@
-import { ComponentExample } from "@/components/component-example";
+import { FileComplaintFormPage } from "@/modules/file-complaint/pages/file-complaint-page";
 
 export default function Page() {
-return <ComponentExample />;
+  return <FileComplaintFormPage />;
 }
