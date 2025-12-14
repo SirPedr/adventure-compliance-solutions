@@ -14,6 +14,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { HeroSection } from "../../components/hero-section";
 import { SEVERITY_LEVELS } from "./index.consts";
+import { goToComplaintPage } from "../../actions/go-to-complaint-page";
 
 export const FileComplaintFormPage = () => (
   <main className="flex h-screen">
@@ -26,7 +27,7 @@ export const FileComplaintFormPage = () => (
       </h2>
       <Card>
         <CardContent>
-          <form className="flex gap-3 flex-col">
+          <form className="flex gap-3 flex-col" action={goToComplaintPage}>
             <Field>
               <FieldLabel>Your name & role</FieldLabel>
               <Input
