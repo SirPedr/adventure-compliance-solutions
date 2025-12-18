@@ -1,6 +1,6 @@
 import { openai } from "@ai-sdk/openai";
 import { streamObject } from "ai";
-import { complaintResponseSchema } from "../../consts/schema";
+import { complaintResponseSchema } from "../../../../consts/schema";
 
 const SYSTEM_PROMPT = `
 You are the Automated Response Engine for Adventure Compliance Solutions, a corporate-clean human-resources authority operating across guilds, parties, dungeons, and planes of existence.

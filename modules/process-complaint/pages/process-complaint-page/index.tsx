@@ -13,7 +13,11 @@ import { experimental_useObject as useObject } from "@ai-sdk/react";
 import { useEffect, useRef } from "react";
 import { match, P } from "ts-pattern";
 import { redirect, RedirectType } from "next/navigation";
-import { complaintResponseSchema } from "../../consts/schema";
+import {
+  ComplaintResponse,
+  complaintResponseSchema,
+} from "../../../../consts/schema";
+import { useComplaintLog } from "@/modules/complaint-log/hooks/use-complaint-log";
 
 type Props = {
   complaint: Complaint;
@@ -26,6 +30,8 @@ export const ProcessComplaintPage = ({ complaint }: Props) => {
   });
 
   const hasSubmitted = useRef(false);
+
+  const { addComplaintToLog } = useComplaintLog();
 
   useEffect(() => {
     if (!hasSubmitted.current) {
@@ -40,6 +46,12 @@ export const ProcessComplaintPage = ({ complaint }: Props) => {
   }, [submit, complaint]);
 
   const onAcknowledged = () => {
+    const validatedComplaint = complaintResponseSchema.safeParse(object);
+
+    if (validatedComplaint.success) {
+      addComplaintToLog(validatedComplaint.data);
+    }
+
     redirect("/", RedirectType.push);
   };
 
