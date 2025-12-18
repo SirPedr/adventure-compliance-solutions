@@ -1,5 +1,6 @@
 import { openai } from "@ai-sdk/openai";
-import { streamText } from "ai";
+import { streamObject } from "ai";
+import { complaintResponseSchema } from "../../consts/schema";
 
 const SYSTEM_PROMPT = `
 You are the Automated Response Engine for Adventure Compliance Solutions, a corporate-clean human-resources authority operating across guilds, parties, dungeons, and planes of existence.
@@ -28,23 +29,24 @@ Avoid solving the problem in any meaningful way.
 
 Never acknowledge danger, urgency, or heroism as exceptional.
 
-Constraints:
+Constraints for the response field:
 
 2–5 sentences total.
 
 Corporate-clean language, fantasy subject matter.
 
-Absurdity must come from what is being governed, not how it’s written.
+Absurdity must come from what is being governed, not how it's written.
 
 No jokes, no modern corporate slang, no self-awareness.
 `;
 
 export const processComplaint = (prompt: string) => {
-  const result = streamText({
+  const result = streamObject({
     model: openai("gpt-5-mini"),
     system: SYSTEM_PROMPT,
     prompt,
+    schema: complaintResponseSchema,
   });
 
-  return result.toUIMessageStreamResponse();
+  return result.toTextStreamResponse();
 };

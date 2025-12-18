@@ -9,27 +9,35 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { Complaint } from "./index.consts";
-import { useCompletion } from "@ai-sdk/react";
-import { useEffect } from "react";
+import { experimental_useObject as useObject } from "@ai-sdk/react";
+import { useEffect, useRef } from "react";
 import { match, P } from "ts-pattern";
 import { redirect, RedirectType } from "next/navigation";
+import { complaintResponseSchema } from "../../consts/schema";
+
 type Props = {
   complaint: Complaint;
 };
 
 export const ProcessComplaintPage = ({ complaint }: Props) => {
-  const { complete, ...aiCompletion } = useCompletion({
+  const { submit, object, isLoading, error } = useObject({
     api: "/api/process-complaint",
+    schema: complaintResponseSchema,
   });
 
+  const hasSubmitted = useRef(false);
+
   useEffect(() => {
-    complete(
-      Object.entries(complaint)
-        .filter(([key]) => !key.includes("ACTION"))
-        .map(([key, value]) => `${key}: ${value}`)
-        .join("\n")
-    );
-  }, [complete, complaint]);
+    if (!hasSubmitted.current) {
+      hasSubmitted.current = true;
+      submit(
+        Object.entries(complaint)
+          .filter(([key]) => !key.includes("ACTION"))
+          .map(([key, value]) => `${key}: ${value}`)
+          .join("\n")
+      );
+    }
+  }, [submit, complaint]);
 
   const onAcknowledged = () => {
     redirect("/", RedirectType.push);
@@ -41,11 +49,11 @@ export const ProcessComplaintPage = ({ complaint }: Props) => {
         <AlertDialogTitle>Complaint registered into the void</AlertDialogTitle>
         <Card className="max-h-72 md:max-h-max">
           <CardContent>
-            {match(aiCompletion)
+            {match({ isLoading, error, object })
               .with(
                 { error: P.not(P.nullish) },
                 () =>
-                  "Your request was received successfully but could not be processed due to unresolved metaphysical dependencies. This outcome has been logged as “Expected Under Current Conditions.” Please resubmit once reality stabilizes or after completing Form 12-A (Intent to Retry)."
+                  'Your request was received successfully but could not be processed due to unresolved metaphysical dependencies. This outcome has been logged as "Expected Under Current Conditions." Please resubmit once reality stabilizes or after completing Form 12-A (Intent to Retry).'
               )
               .with({ isLoading: true }, () => (
                 <div className="flex flex-col items-center">
@@ -54,8 +62,12 @@ export const ProcessComplaintPage = ({ complaint }: Props) => {
                 </div>
               ))
               .with(
-                { isLoading: false, completion: P.string },
-                ({ completion }) => completion
+                { isLoading: false, object: P.not(P.nullish) },
+                ({ object }) => (
+                  <div className="flex flex-col gap-3">
+                    {object.response && <p>{object.response}</p>}
+                  </div>
+                )
               )
               .otherwise(() => null)}
           </CardContent>
