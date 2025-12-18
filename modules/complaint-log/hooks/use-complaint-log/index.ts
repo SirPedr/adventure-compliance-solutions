@@ -3,7 +3,7 @@ import { getComplaintTag } from "../../lib/get-complaint-tag";
 
 export const useComplaintLog = () => {
   const getLog = () => {
-    const currentLog = localStorage.getItem("complaintLog");
+    const currentLog = localStorage.getItem("acs:complaint-log");
     return currentLog ? (JSON.parse(currentLog) as ComplaintLogEntry[]) : [];
   };
 
@@ -16,7 +16,7 @@ export const useComplaintLog = () => {
       tag: getComplaintTag(),
     });
 
-    localStorage.setItem("complaintLog", JSON.stringify(currentLog));
+    localStorage.setItem("acs:complaint-log", JSON.stringify(currentLog));
   };
 
   return {

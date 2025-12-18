@@ -8,16 +8,13 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { Complaint } from "./index.consts";
+import { useComplaintLog } from "@/modules/complaint-log/hooks/use-complaint-log";
 import { experimental_useObject as useObject } from "@ai-sdk/react";
+import { redirect, RedirectType } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { match, P } from "ts-pattern";
-import { redirect, RedirectType } from "next/navigation";
-import {
-  ComplaintResponse,
-  complaintResponseSchema,
-} from "../../../../consts/schema";
-import { useComplaintLog } from "@/modules/complaint-log/hooks/use-complaint-log";
+import { complaintResponseSchema } from "../../../../consts/schema";
+import { Complaint } from "./index.consts";
 
 type Props = {
   complaint: Complaint;

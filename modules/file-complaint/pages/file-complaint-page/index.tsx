@@ -15,6 +15,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { HeroSection } from "../../components/hero-section";
 import { SEVERITY_LEVELS } from "./index.consts";
 import { goToComplaintPage } from "../../actions/go-to-complaint-page";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 
 export const FileComplaintFormPage = () => (
   <main className="flex h-screen">
@@ -82,6 +84,12 @@ export const FileComplaintFormPage = () => (
           </form>
         </CardContent>
       </Card>
+      <Link
+        href="/complaint-log"
+        className="text-center text-sm mt-auto text-primary underline"
+      >
+        Complaint Log
+      </Link>
     </section>
   </main>
 );
