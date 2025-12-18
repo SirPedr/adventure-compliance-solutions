@@ -34,6 +34,7 @@ export const FileComplaintFormPage = () => (
                 type="text"
                 name="name"
                 placeholder="e.g. Faye, the Bard"
+                required
               />
             </Field>
 
@@ -43,12 +44,13 @@ export const FileComplaintFormPage = () => (
                 type="text"
                 name="offendingParty"
                 placeholder="e.g Luke, the Duke"
+                required
               />
             </Field>
 
             <Field>
               <FieldLabel>Severity level</FieldLabel>
-              <Select name="severityLevel">
+              <Select required name="severityLevel">
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -67,7 +69,7 @@ export const FileComplaintFormPage = () => (
 
             <Field>
               <FieldLabel>Incident description</FieldLabel>
-              <Textarea name="description" />
+              <Textarea required name="description" />
             </Field>
 
             <Button type="submit" className="mt-4">
