@@ -29,29 +29,31 @@ export const FileComplaintFormPage = () => (
         <CardContent>
           <form className="flex gap-3 flex-col" action={goToComplaintPage}>
             <Field>
-              <FieldLabel>Your name & role</FieldLabel>
+              <FieldLabel htmlFor="name">Your name & role</FieldLabel>
               <Input
                 type="text"
                 name="name"
                 placeholder="e.g. Faye, the Bard"
                 required
+                id="name"
               />
             </Field>
 
             <Field>
-              <FieldLabel>Offending party</FieldLabel>
+              <FieldLabel htmlFor="offendingParty">Offending party</FieldLabel>
               <Input
                 type="text"
                 name="offendingParty"
                 placeholder="e.g Luke, the Duke"
                 required
+                id="offendingParty"
               />
             </Field>
 
             <Field>
-              <FieldLabel>Severity level</FieldLabel>
+              <FieldLabel htmlFor="severityLevel">Severity level</FieldLabel>
               <Select required name="severityLevel">
-                <SelectTrigger>
+                <SelectTrigger id="severityLevel">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -68,8 +70,10 @@ export const FileComplaintFormPage = () => (
             </Field>
 
             <Field>
-              <FieldLabel>Incident description</FieldLabel>
-              <Textarea required name="description" />
+              <FieldLabel htmlFor="description">
+                Incident description
+              </FieldLabel>
+              <Textarea required name="description" id="description" />
             </Field>
 
             <Button type="submit" className="mt-4">
