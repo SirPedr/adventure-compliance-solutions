@@ -1,36 +1,162 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Adventure Compliance Solutions
+
+**HR For Heroes**
+
+Adventure Compliance Solutions delivers scalable governance solutions for high-risk, low-oversight professions. By formalizing conduct, consequence, and escalation pathways, we reduce ambiguity during moments of crisis. Compliance is not optional, even in emergencies.
+
+## Overview
+
+This application provides a standardized incident reporting system for adventurers, mercenaries, heroes, and summoned entities operating across guilds, parties, dungeons, and planes of existence. All complaints are processed through our Automated Response Engine, which applies guild bylaws, arcane compliance manuals, inter-planar labor accords, and dungeon safety standards with consistent, professional rigor.
+
+## Features
+
+- **Incident Reporting**: File formal complaints against party members, NPCs, or deities through a structured intake form
+- **Automated Processing**: Complaints are evaluated by our AI-powered Response Engine in accordance with established protocols
+- **Severity Classification**: Incidents are categorized using industry-standard severity levels
+- **Complaint Log**: Historical archive of all filed complaints for audit and compliance purposes
+- **Escalation Pathways**: Each response includes proper next steps and review procedures per regulation
+
+## Tech Stack
+
+- **Framework**: Next.js 16 with React 19
+- **Language**: TypeScript 5
+- **Styling**: Tailwind CSS 4
+- **UI Components**: Radix UI primitives with shadcn/ui
+- **AI Integration**: Vercel AI SDK with OpenAI GPT-5-mini
+- **State Management**: React hooks and localStorage
+- **Validation**: Zod schemas
+- **Package Manager**: pnpm 10.11.0
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+Ensure you have the following installed:
+- Node.js 20 or higher
+- pnpm 10.11.0 or higher
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Create a `.env` file in the root directory with your OpenAI API key:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+OPENAI_API_KEY=your_api_key_here
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Development
 
-## Learn More
+Run the development server:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000) to access the application.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Build
 
-## Deploy on Vercel
+Create a production build:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+pnpm build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Start Production Server
+
+```bash
+pnpm start
+```
+
+### Lint
+
+Run ESLint to check for code quality issues:
+
+```bash
+pnpm lint
+```
+
+## Project Structure
+
+```
+acs/
+├── app/                          # Next.js app directory
+│   ├── api/                     # API routes
+│   │   └── process-complaint/   # Complaint processing endpoint
+│   ├── complaint/               # Complaint processing page
+│   ├── complaint-log/           # Complaint history page
+│   └── layout.tsx               # Root layout
+├── components/                   # Shared UI components
+│   └── ui/                      # shadcn/ui components
+├── consts/                       # Shared constants and schemas
+│   └── schema.ts                # Zod validation schemas
+├── lib/                          # Utility functions
+├── modules/                      # Feature modules
+│   ├── file-complaint/          # Complaint filing module
+│   ├── process-complaint/       # Complaint processing module
+│   └── complaint-log/           # Complaint history module
+└── public/                       # Static assets
+```
+
+## How It Works
+
+1. **Incident Filing**: Users complete the incident report form, providing:
+   - Name and role
+   - Offending party
+   - Severity level
+   - Incident description
+
+2. **Automated Processing**: The complaint is submitted to the Automated Response Engine, which:
+   - Evaluates the incident using established protocols
+   - Generates a corporate-neutral response
+   - Cites relevant policies and procedures
+   - Proposes next steps and escalation paths
+
+3. **Response Delivery**: Users receive a formal response acknowledging receipt and outlining procedures
+
+4. **Archival**: Complaints are logged locally for compliance and audit purposes
+
+## Response Engine
+
+The Automated Response Engine maintains a polished, corporate-neutral tone while addressing fantasy-specific workplace incidents. All responses:
+
+- Treat catastrophic events as routine workplace incidents
+- Reference fantasy-specific bureaucratic structures
+- Cite precise policy identifiers
+- Propose procedural next steps
+- Include escalation review paths
+- Maintain professional detachment
+
+## Configuration
+
+### Environment Variables
+
+- `OPENAI_API_KEY`: Required for AI-powered complaint processing
+
+### Fonts
+
+The application uses JetBrains Mono as the primary font family, with Geist Sans and Geist Mono as fallbacks.
+
+## Deployment
+
+The application can be deployed to any platform supporting Next.js applications. For Vercel deployment:
+
+1. Connect your repository to Vercel
+2. Configure the `OPENAI_API_KEY` environment variable
+3. Deploy
+
+Refer to the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for platform-specific instructions.
+
+## License
+
+This project is private and proprietary to Adventure Compliance Solutions.
+
+---
+
+*Compliance is not optional. Documentation is mandatory. Proper procedure ensures proper outcomes.*
