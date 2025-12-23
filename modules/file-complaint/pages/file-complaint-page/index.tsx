@@ -12,23 +12,21 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { goToComplaintPage } from "../../actions/go-to-complaint-page";
 import { HeroSection } from "../../components/hero-section";
 import { SEVERITY_LEVELS } from "./index.consts";
-import { goToComplaintPage } from "../../actions/go-to-complaint-page";
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 
 export const FileComplaintFormPage = () => (
   <main className="flex h-screen">
     <HeroSection />
 
-    <section className="flex flex-col p-5 justify-center grow md:p-20">
+    <section className="flex flex-col p-5 justify-center grow max-w-full md:max-w-1/2 md:p-20">
       <h1 className="font-bold text-2xl">New Incident Report</h1>
       <h2 className="mt-4 mb-8">
         File a formal complaint agains a party member, NPC, or deity.
       </h2>
       <Card>
-        <CardContent>
+        <CardContent className="overflow-y-auto">
           <form className="flex gap-3 flex-col" action={goToComplaintPage}>
             <Field>
               <FieldLabel htmlFor="name">Your name & role</FieldLabel>
@@ -84,12 +82,6 @@ export const FileComplaintFormPage = () => (
           </form>
         </CardContent>
       </Card>
-      <Link
-        href="/complaint-log"
-        className="text-center text-sm mt-auto text-primary underline"
-      >
-        Complaint Log
-      </Link>
     </section>
   </main>
 );
